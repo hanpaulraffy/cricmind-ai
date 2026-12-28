@@ -1,0 +1,12 @@
+# Project Rules: CricMind AI (10 Modules)
+- **Structure:** Monorepo with `/backend`, `/frontend`, `/database`, `/docs`.
+- **Tech Stack:**
+  - Frontend: Next.js (App Router, TypeScript), Tailwind CSS, Recharts, Plotly.js, Socket.io-client.
+  - Backend: Python 3.11+, FastAPI, SQLAlchemy, Psycopg2/3, JWT + Bcrypt, Socket.io/WebSockets.
+  - Database: PostgreSQL 16 (6 core tables: `players`, `matches`, `users`, `auction`, `messages`, `reports`).
+  - AI/ML/Opt: LangGraph (7 agents), Groq LLM (understands Malayalam + English), scikit-learn, pandas, PuLP (auction optimization), ReportLab (PDF).
+  - Vision: OpenCV + MediaPipe (video analysis).
+- **Important Invariants:**
+  - Every API response must include proper error handling and helpful suggestions (e.g., player not found -> suggest similar names).
+  - Support both English and Manglish/Malayalam questions in the AI chat and `@CricMind` channel tag.
+  - Never expose `.env` secrets; keep JWT expiry at 24 hours and hash passwords with Bcrypt.
