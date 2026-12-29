@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.ask import router as ask_router
 from app.api.health import router as health_router
 from app.api.matches import router as matches_router
 from app.api.players import router as players_router
@@ -11,8 +12,8 @@ settings = get_settings()
 
 app = FastAPI(
     title=settings.APP_NAME,
-    version="0.2.0",
-    description="CricMind AI Backend API — Module 2 (Database & Cricsheet Ingestion)",
+    version="0.3.0",
+    description="CricMind AI Backend API — Module 3 (Bilingual Groq AI Brain)",
 )
 
 app.add_middleware(
@@ -49,3 +50,4 @@ async def root() -> dict[str, str]:
 app.include_router(health_router, prefix="/api")
 app.include_router(players_router, prefix="/api")
 app.include_router(matches_router, prefix="/api")
+app.include_router(ask_router, prefix="/api")
